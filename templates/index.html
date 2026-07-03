@@ -2,86 +2,91 @@
 <html>
 <head>
     <title>Movie Ticket Booking</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #0f172a;
+            color: white;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #38bdf8;
+        }
+
+        .btn-custom {
+            background: #38bdf8;
+            border: none;
+        }
+
+        .btn-custom:hover {
+            background: #0ea5e9;
+        }
+    </style>
 </head>
 
-<body style="text-align:center; font-family:Arial;">
+<body>
+
+<div class="container">
 
     <h1>🎬 Movie Ticket Booking System</h1>
 
     <!-- MOVIES -->
-    <h2>🎥 Movies</h2>
-
-    <form action="/add" method="POST">
-        <input type="text" name="movie" placeholder="Movie name" required>
-        <button>Add</button>
-    </form>
-
-    <ul>
-        {% for movie in movies %}
-            <li>
-                {{ movie }}
-                <a href="/delete/{{ loop.index0 }}">❌</a>
-
-                <form action="/update/{{ loop.index0 }}" method="POST" style="display:inline;">
-                    <input name="new_movie" placeholder="Update">
-                    <button>Update</button>
-                </form>
-            </li>
-        {% endfor %}
-    </ul>
-
-    <hr>
+    <div class="card">
+        <h4>Add Movie</h4>
+        <form method="POST" action="/add">
+            <input type="text" name="movie" class="form-control" placeholder="Movie Name">
+            <button class="btn btn-custom mt-2">Add</button>
+        </form>
+    </div>
 
     <!-- SHOWS -->
-    <h2>🕒 Shows</h2>
-
-    <form action="/add_show" method="POST">
-        <input name="show" placeholder="Show (e.g. Leo - 7PM)">
-        <button>Add Show</button>
-    </form>
-
-    <ul>
-        {% for show in shows %}
-            <li>{{ show }}</li>
-        {% endfor %}
-    </ul>
-
-    <hr>
+    <div class="card">
+        <h4>Add Show</h4>
+        <form method="POST" action="/add_show">
+            <input type="text" name="show" class="form-control" placeholder="Show Time">
+            <button class="btn btn-custom mt-2">Add</button>
+        </form>
+    </div>
 
     <!-- CUSTOMERS -->
-    <h2>👤 Customers</h2>
-
-    <form action="/add_customer" method="POST">
-        <input name="name" placeholder="Name">
-        <input name="phone" placeholder="Phone">
-        <button>Add Customer</button>
-    </form>
-
-    <ul>
-        {% for c in customers %}
-            <li>{{ c.name }} - {{ c.phone }}</li>
-        {% endfor %}
-    </ul>
-
-    <hr>
+    <div class="card">
+        <h4>Add Customer</h4>
+        <form method="POST" action="/add_customer">
+            <input type="text" name="name" class="form-control" placeholder="Name">
+            <input type="text" name="phone" class="form-control" placeholder="Phone">
+            <button class="btn btn-custom mt-2">Add</button>
+        </form>
+    </div>
 
     <!-- BOOKINGS -->
-    <h2>🎫 Seat Booking</h2>
+    <div class="card">
+        <h4>Book Ticket</h4>
+        <form method="POST" action="/book">
+            <input type="text" name="customer" class="form-control" placeholder="Customer Name">
+            <input type="text" name="movie" class="form-control" placeholder="Movie Name">
+            <input type="text" name="seat" class="form-control" placeholder="Seat No">
+            <button class="btn btn-custom mt-2">Book</button>
+        </form>
+    </div>
 
-    <form action="/book" method="POST">
-        <input name="customer" placeholder="Customer name">
-        <input name="movie" placeholder="Movie">
-        <input name="seat" placeholder="Seat No (A1)">
-        <button>Book</button>
-    </form>
+    <!-- VIEW BUTTONS -->
+    <div class="text-center mt-4">
+        <a href="/movies" class="btn btn-info m-2">View Movies</a>
+        <a href="/shows" class="btn btn-info m-2">View Shows</a>
+        <a href="/customers" class="btn btn-info m-2">View Customers</a>
+        <a href="/bookings" class="btn btn-info m-2">View Bookings</a>
+    </div>
 
-    <ul>
-        {% for b in bookings %}
-            <li>
-                {{ b.customer }} booked {{ b.movie }} - Seat {{ b.seat }}
-            </li>
-        {% endfor %}
-    </ul>
+</div>
 
 </body>
 </html>

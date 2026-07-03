@@ -3,7 +3,7 @@ from flask_mysqldb import MySQL
 
 app = Flask(__name__)
 
-# ---------------- MYSQL CONFIG ----------------
+# MySQL config
 app.config['MYSQL_HOST'] = 'localhost'
 app.config['MYSQL_USER'] = 'root'
 app.config['MYSQL_PASSWORD'] = ''
@@ -14,27 +14,8 @@ mysql = MySQL(app)
 # ---------------- HOME ----------------
 @app.route("/")
 def home():
-    cur = mysql.connection.cursor()
+    return render_template("index.html")
 
-    cur.execute("SELECT * FROM movies")
-    movies = cur.fetchall()
-
-    cur.execute("SELECT * FROM shows")
-    shows = cur.fetchall()
-
-    cur.execute("SELECT * FROM customers")
-    customers = cur.fetchall()
-
-    cur.execute("SELECT * FROM bookings")
-    bookings = cur.fetchall()
-
-    cur.close()
-
-    return render_template("index.html",
-                           movies=movies,
-                           shows=shows,
-                           customers=customers,
-                           bookings=bookings)
 
 # ---------------- MOVIES ----------------
 @app.route("/add", methods=["POST"])
@@ -46,13 +27,15 @@ def add_movie():
     cur.close()
     return redirect("/")
 
-@app.route("/delete/<int:id>")
-def delete_movie(id):
+
+@app.route("/movies")
+def view_movies():
     cur = mysql.connection.cursor()
-    cur.execute("DELETE FROM movies WHERE id=%s", [id])
-    mysql.connection.commit()
+    cur.execute("SELECT * FROM movies")
+    data = cur.fetchall()
     cur.close()
-    return redirect("/")
+    return render_template("movies.html", movies=data)
+
 
 # ---------------- SHOWS ----------------
 @app.route("/add_show", methods=["POST"])
@@ -64,6 +47,16 @@ def add_show():
     cur.close()
     return redirect("/")
 
+
+@app.route("/shows")
+def view_shows():
+    cur = mysql.connection.cursor()
+    cur.execute("SELECT * FROM shows")
+    data = cur.fetchall()
+    cur.close()
+    return render_template("shows.html", shows=data)
+
+
 # ---------------- CUSTOMERS ----------------
 @app.route("/add_customer", methods=["POST"])
 def add_customer():
@@ -74,6 +67,16 @@ def add_customer():
     mysql.connection.commit()
     cur.close()
     return redirect("/")
+
+
+@app.route("/customers")
+def view_customers():
+    cur = mysql.connection.cursor()
+    cur.execute("SELECT * FROM customers")
+    data = cur.fetchall()
+    cur.close()
+    return render_template("customers.html", customers=data)
+
 
 # ---------------- BOOKINGS ----------------
 @app.route("/book", methods=["POST"])
@@ -89,8 +92,17 @@ def book():
     )
     mysql.connection.commit()
     cur.close()
-
     return redirect("/")
+
+
+@app.route("/bookings")
+def view_bookings():
+    cur = mysql.connection.cursor()
+    cur.execute("SELECT * FROM bookings")
+    data = cur.fetchall()
+    cur.close()
+    return render_template("bookings.html", bookings=data)
+
 
 if __name__ == "__main__":
     app.run(debug=True)
